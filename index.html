@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Store</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <h1 class="logo">E-Store</h1>
+                <nav class="nav">
+                    <button class="nav-btn" data-page="products">Products</button>
+                    <button class="nav-btn" data-page="users">Users</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Products Page -->
+            <div class="page" id="products-page">
+                <div class="container">
+                    <!-- Search and Filters -->
+                    <div class="search-section">
+                        <div class="search-container">
+                            <input type="text" id="search-input" placeholder="Search products by title..." class="search-input">
+                            <button class="search-clear" id="search-clear">×</button>
+                        </div>
+                    </div>
+
+                    <div class="main-content">
+                        <!-- Categories Sidebar -->
+                        <aside class="sidebar">
+                            <h3>Categories</h3>
+                            <div class="categories-list" id="categories-list">
+                                <div class="loading-spinner"></div>
+                            </div>
+                        </aside>
+
+                        <!-- Products Grid -->
+                        <section class="products-section">
+                            <div class="products-header">
+                                <h2>Products</h2>
+                                <div class="results-info" id="results-info"></div>
+                            </div>
+                            
+                            <div class="products-grid" id="products-grid">
+                                
+                            </div>
+                            
+                            <div class="load-more-container">
+                                <button class="load-more-btn" id="load-more-btn" style="display: none;">Load More</button>
+                                <div class="loading-spinner" id="load-more-spinner" style="display: none;"></div>
+                            </div>
+
+                            <div class="error-message" id="error-message" style="display: none;">
+                                <h3>Oops! Something went wrong</h3>
+                                <p>Failed to load products. Please try again later.</p>
+                                <button class="retry-btn" id="retry-btn">Retry</button>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Detail Modal -->
+            <div class="modal" id="product-modal">
+                <div class="modal-content">
+                    <button class="modal-close" id="modal-close">×</button>
+                    <div class="product-detail" id="product-detail">
+                        <div class="loading-spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Page -->
+            <div class="page" id="users-page" style="display: none;">
+                <div class="container">
+                    <div class="page-header">
+                        <h2>Users</h2>
+                    </div>
+                    
+                    <div class="users-grid" id="users-grid">
+                    </div>
+
+                    <div class="error-message" id="users-error" style="display: none;">
+                        <h3>Failed to load users</h3>
+                        <p>Please try again later.</p>
+                        <button class="retry-btn" id="users-retry">Retry</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
